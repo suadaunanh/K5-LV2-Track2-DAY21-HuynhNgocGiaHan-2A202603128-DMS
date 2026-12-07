@@ -1,0 +1,8 @@
+# Lượt 1 (before): lỗi đã xác nhận trong qc/review_log.csv, mẫu số riêng từng tầng
+layers:
+  - {name: A_state_frames, sample_n: 1440, confirmed_errors: 8}      # 3 clip x 480 frame; c1 140–147 eyes_closed_event unknown (đúng: false)
+  - {name: A_landmark_points, sample_n: 600, confirmed_errors: 51, systemic: true}   # 12 ảnh x 50 điểm; c2: 51 điểm lệch hệ thống (lông mày, sống mũi, môi)
+  - {name: B_events, sample_n: 4, confirmed_errors: 0, critical_unresolved: 0}       # 4 event trong events.csv; 2 flag là false_positive
+permission_ok: true
+reference_ok: true        # c1 đã phân xử với c1-r2
+review_complete: true

@@ -1,0 +1,55 @@
+layer,item_id,clip_id,sample_id,result,issue_id,evidence,reviewer,reviewed_at,version
+A,A1,g01-c1,all,pass,,"check after 0 SCHEMA_ENUM/EYE_AGGREGATE_MISMATCH; 1 track face_state, 480/480 frame",P1,2026-12-07,68483fe04394
+A,A2,g01-c1,all,pass,,eye open 392 / half 33 / closed 47; frame 143 nháy một mắt → eye=unknown+asymmetric (8 frame),P1,2026-12-07,68483fe04394
+A,A3,g01-c1,all,n/a,,c1 không có kính/khẩu trang,P1,2026-12-07,68483fe04394
+A,A4,g01-c1,all,pass,,"modality=synthetic_rgb trong clips.csv, không gọi là NIR",P1,2026-12-07,68483fe04394
+A,A5,g01-c1,all,pass,,"review_reason asymmetric 140–147, partial_event 468–479, can_review bật đúng chỗ",P1,2026-12-07,68483fe04394
+A,A6,g01-c1,all,pass,,"3 ảnh: face box + 7 cụm cùng group, đủ 50 ID, 150/150 visible",P1,2026-12-07,68483fe04394
+A,A7,g01-c1,all,pass,,phân xử với c1-r2: bản c1 đúng viền (qc/compare/c1_*.png); agreement 106/150 điểm trong ±5 px do lỗi hệ thống của r2,P1,2026-12-07,68483fe04394
+A,A8,g01-c1,all,pass,,"driver_id=drv-g01, face_uid=g01-c1-drv; permission_ref=perm-synth-0001",P1,2026-12-07,68483fe04394
+B,B1,g01-c1,all,pass,,3 event eyes_closed trong 0..479,P1,2026-12-07,68483fe04394
+B,B2,g01-c1,all,pass,,eyes_closed 18–33 và 278–293 = 16 frame (≥16); yawn 331–359 = 29 frame → yawn_event=false (<30),P1,2026-12-07,68483fe04394
+B,B3,g01-c1,all,pass,,"true ở start, false ở end+1; compare c1 vs r2: start/end err 0, F1=1.0",P1,2026-12-07,68483fe04394
+B,B4,g01-c1,all,pass,,compare c1 vs r2: TP=2 FP=0 FN=0,P1,2026-12-07,68483fe04394
+B,B5,g01-c1,all,pass,,exports/after khớp trạng thái đã Save trên CVAT (diff trước export = chỉ 8 frame đã sửa),P1,2026-12-07,68483fe04394
+B,B6,g01-c1,all,pass,ADJ-g01-c1-eyes_closed_event-140;EVENT_DURATION-af1e991e14,140–147 eyes_closed_event unknown→false (fixed sau phân xử); 468–479 chạm biên = partial_event → pending (false_positive),P1,2026-12-07,68483fe04394
+B,B7,g01-c1,all,pass,,events.csv có source_export_sha256 + guideline dms-lab-v1.1,P1,2026-12-07,68483fe04394
+A,A6,g01-c1r,all,pass,,"LaPa quay nghiêng: 33 visible / 4 occluded / 13 outside, có visibility_reason (pose, glasses)",P1,2026-12-07,68483fe04394
+A,A7,g01-c1r,all,pass,,"LaPa: không có gold trong gói, chỉ tự kiểm trên CVAT; điểm khuất có trạng thái + lý do, 0 điểm (0,0)",P1,2026-12-07,68483fe04394
+A,A8,g01-c1r,all,pass,,"đúng mặt chỉ định: tâm box (340,312) gần (336,348); face_uid=g01-c1r-drv; lapa-licence-teaching",P1,2026-12-07,68483fe04394
+A,A1,g01-c2,all,pass,,"check after 0 SCHEMA_ENUM/EYE_AGGREGATE_MISMATCH; 1 track, 480/480 frame",P1,2026-12-07,68483fe04394
+A,A2,g01-c2,all,pass,,eye open 463 / half 6 / closed 3 (chớp mắt 335–337),P1,2026-12-07,68483fe04394
+A,A3,g01-c2,all,pass,,"đoạn bị che: review_reason=occlusion 15 frame, trường liên quan = unknown, không đoán",P1,2026-12-07,68483fe04394
+A,A4,g01-c2,all,pass,,"modality=simulated_gray, không gọi là NIR",P1,2026-12-07,68483fe04394
+A,A5,g01-c2,all,pass,,"review_reason ambiguous_target 11, occlusion 15; can_review bật",P1,2026-12-07,68483fe04394
+A,A6,g01-c2,all,pass,,"3 ảnh: face box + 7 cụm cùng group, đủ 50 ID, 150/150 visible",P1,2026-12-07,68483fe04394
+A,A7,g01-c2,all,pass,ADJ-g01-c2-landmark-systematic,"lỗi hệ thống (lông mày, sống mũi, môi) đã rework: 51 điểm kéo về đúng viền (qc/compare/c2_after_*.png)",P1,2026-12-07,68483fe04394
+A,A8,g01-c2,all,pass,,"driver_id=drv-g01, face_uid=g01-c2-drv; permission_ref=perm-synth-0001",P1,2026-12-07,68483fe04394
+B,B1,g01-c2,all,n/a,,c2 không có event true,P1,2026-12-07,68483fe04394
+B,B2,g01-c2,all,pass,,gaze=phone 267–295 = 29 frame → phone_event=false (<30),P1,2026-12-07,68483fe04394
+B,B3,g01-c2,all,n/a,,không có event true,P1,2026-12-07,68483fe04394
+B,B4,g01-c2,all,pass,,"không có đoạn bằng chứng ≥ ngưỡng bị bỏ sót (phone 29 frame, eye closed 3 frame)",P1,2026-12-07,68483fe04394
+B,B5,g01-c2,all,pass,,"state c2 after = before (không sửa), landmark export lại sau rework",P1,2026-12-07,68483fe04394
+B,B6,g01-c2,all,pass,,phone_event=unknown 26 frame khi gaze=unknown; không nối event qua unknown,P1,2026-12-07,68483fe04394
+B,B7,g01-c2,all,pass,,events/states có sha export + guideline dms-lab-v1.1,P1,2026-12-07,68483fe04394
+A,A6,g01-c2r,all,pass,,"LaPa bị che: 24 visible / 26 outside (sunglasses), có visibility_reason",P1,2026-12-07,68483fe04394
+A,A7,g01-c2r,all,pass,,"LaPa: không có gold trong gói, chỉ tự kiểm trên CVAT; điểm khuất có trạng thái + lý do, 0 điểm (0,0)",P1,2026-12-07,68483fe04394
+A,A8,g01-c2r,all,pass,,"đúng mặt chỉ định: tâm box (274,275) gần (262,302); face_uid=g01-c2r-drv; lapa-licence-teaching",P1,2026-12-07,68483fe04394
+A,A1,g01-c3,all,pass,,"check after 0 SCHEMA_ENUM/EYE_AGGREGATE_MISMATCH; 1 track, 480/480 frame",P1,2026-12-07,68483fe04394
+A,A2,g01-c3,all,pass,,eye open 408 / half 4 / closed 15 / occluded 44,P1,2026-12-07,68483fe04394
+A,A3,g01-c3,all,pass,,"khẩu trang: mouth=occluded 70–99, 349–381; che mắt: eye=occluded 164–177, 217–246; event tương ứng = unknown",P1,2026-12-07,68483fe04394
+A,A4,g01-c3,all,pass,,"modality=synthetic_rgb, không gọi là NIR",P1,2026-12-07,68483fe04394
+A,A5,g01-c3,all,pass,,"review_reason occlusion 107, blur 9; can_review bật",P1,2026-12-07,68483fe04394
+A,A6,g01-c3,all,pass,VISIBILITY_MIN-bac52473f4,"f00170 mattrai 0 visible: 8 điểm occluded+hand, vị trí ước lượng (false_positive); mask/sunglasses → outside + reason",P1,2026-12-07,68483fe04394
+A,A7,g01-c3,all,pass,,"f00170: 8 điểm mắt ước lượng đối xứng mắt còn lại (đã đối chiếu ảnh); 0 điểm (0,0) trong landmarks.csv",P1,2026-12-07,68483fe04394
+A,A8,g01-c3,all,pass,,"driver_id=drv-g01, face_uid=g01-c3-drv; permission_ref=perm-synth-0001",P1,2026-12-07,68483fe04394
+B,B1,g01-c3,all,pass,,yawn 282–311 trong 0..479,P1,2026-12-07,68483fe04394
+B,B2,g01-c3,all,pass,,yawn 282–311 = 30 frame → true (≥30); eye closed 15–29 = 15 frame → eyes_closed_event=false (<16),P1,2026-12-07,68483fe04394
+B,B3,g01-c3,all,pass,,"yawn true ở 282, false ở 312",P1,2026-12-07,68483fe04394
+B,B4,g01-c3,all,pass,,không có đoạn bằng chứng ≥ ngưỡng bị bỏ sót,P1,2026-12-07,68483fe04394
+B,B5,g01-c3,all,pass,,c3 after = before (không có lỗi xác nhận),P1,2026-12-07,68483fe04394
+B,B6,g01-c3,all,pass,,yawn_event unknown 63 frame khi miệng bị che; không nối event qua unknown,P1,2026-12-07,68483fe04394
+B,B7,g01-c3,all,pass,,events/states có sha export + guideline dms-lab-v1.1,P1,2026-12-07,68483fe04394
+A,A6,g01-c3r,all,pass,,"LaPa biểu cảm: 44 visible / 6 occluded (glasses, hair), có visibility_reason",P1,2026-12-07,68483fe04394
+A,A7,g01-c3r,all,pass,,"LaPa: không có gold trong gói, chỉ tự kiểm trên CVAT; điểm khuất có trạng thái + lý do, 0 điểm (0,0)",P1,2026-12-07,68483fe04394
+A,A8,g01-c3r,all,pass,,"đúng mặt chỉ định: tâm box (342,394) gần (343,394); face_uid=g01-c3r-drv; lapa-licence-teaching",P1,2026-12-07,68483fe04394
