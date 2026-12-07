@@ -1,97 +1,63 @@
 # Báo cáo Day 21 · DMS — Nhóm 29
 
-> Khung báo cáo 1–2 trang. Thay mọi `TODO` bằng số liệu thật lấy từ `qc/before/summary.json`,
-> `qc/after/summary.json`, `qc/agreement.json`, `qc/qc_summary.json` và `qc/review_log.csv`. Xoá khối ghi chú này
-> và các gợi ý in nghiêng trước khi nộp.
+## 1. Phạm vi và phân vai
 
-## 1. Phạm vi
-
-- Dữ liệu: 3 clip (`g01-c1`, `g01-c2`, `g01-c3`; 16 s, 30 fps), 12 ảnh landmark (9 ảnh tổng hợp + 3 ảnh thật LaPa).
-- Overlap: `g01-c1` và 3 ảnh tổng hợp của c1, gán độc lập bởi P2 (bản `-r2`).
-- Phân vai: P1 gán c1, c3 và làm QC; P2 gán c2, c1-r2 và review.
+Nhóm gán 3 clip `g01-c1`, `g01-c2`, `g01-c3` (mỗi clip 480 frame, 30 fps) và 12 ảnh landmark (9 ảnh tổng hợp, 3 ảnh LaPa). Hân (P1) gán c1, c3 và tổng hợp QC; Phong (P2) gán c2, gán độc lập c1-r2 và review. Overlap gồm clip c1 và 3 ảnh tổng hợp c1. Các số liệu dưới đây lấy từ [QC](qc/qc_summary.json), [so sánh trước](qc/agreement_before.json), [so sánh sau](qc/agreement.json) và [nhật ký phân xử](qc/review_log.csv).
 
 ## 2. Ca khó và cách xử lý
 
-*Gợi ý: mỗi dòng một ca. Ghi clip/ảnh và frame, mô tả hiện tượng, nhãn đã chọn và lý do theo guideline.*
+| Clip / ảnh | Frame | Nhãn và căn cứ |
+|---|---:|---|
+| c1 | 140–147 | Một mắt nhắm, một mắt mở: `eye=unknown`, `review_reason=asymmetric`, `eyes_closed_event=false`. Mắt mở là bằng chứng loại trừ event nhắm cả hai mắt; bản before để event `unknown` đã sửa (§4.1–4.2). |
+| c1 | 18–33; 278–293 | Mỗi đoạn nhắm mắt đủ 16 frame tính cả hai đầu: `eyes_closed_event=true` (§4.2). |
+| c1 | 331–359 | Miệng ngáp 29 frame: giữ state `mouth=yawn`, `yawn_event=false` vì ngưỡng là 30 frame (§4.2). |
+| c1 | 468–479 | Mắt nhắm 12 frame tới cuối clip: `review_reason=partial_event`; event được chuẩn hóa là `pending`, không tính positive vì không thấy phần tiếp theo (§4.2). |
+| c2 | 267–295 | `gaze=phone` trong 29 frame, `phone_event=false` vì chưa đủ 30 frame (§4.2). |
+| c3 | 15–29; 282–311 | Nhắm mắt 15 frame nên `eyes_closed_event=false`; ngáp 30 frame nên `yawn_event=true` (§4.2). |
+| c3 | 70–99; 349–381 | Khẩu trang che miệng: `mouth=occluded`, `yawn_event=unknown`, `review_reason=occlusion`; không suy diễn event qua đoạn bị che (§4.1–4.2). |
+| c3, ảnh `f00170` | — | Tay che mắt trái theo ảnh: 8 điểm mắt 14–21 là `occluded` + `hand` vì còn căn cứ ước lượng; điểm khoé môi 30 cũng mang trạng thái/lý do này trong export (§4.3). |
+| c3, ảnh `f00217` | — | Kính râm: 16 điểm không đủ căn cứ là `outside`, 1 điểm còn ước lượng được là `occluded`; cùng lý do `sunglasses` (§4.3). |
+| LaPa c1r / c2r / c3r | — | C1r quay nghiêng: 13 điểm `outside/pose`, 4 điểm `occluded/glasses`. C2r đeo kính râm: 26 điểm mắt/lông mày `outside/sunglasses`, 24 điểm mũi/môi `visible`. C3r biểu cảm mạnh: 6 điểm `occluded` do tóc/kính, 44 điểm `visible`. Chỉ gán mặt được chỉ định, xét trạng thái từng điểm (§4.3–4.4). |
 
-| Clip / ảnh | Frame | Hiện tượng | Nhãn đã chọn | Lý do (mục guideline) |
-|---|---|---|---|---|
-| TODO | TODO | ví dụ: chớp mắt 15 frame sát ngưỡng | `eye=closed`, `eyes_closed_event=false` | §4.2: cần ≥ 16 frame |
-| TODO | TODO | ví dụ: khẩu trang che miệng | `mouth=occluded`, `yawn_event=unknown`, `review_reason=occlusion` | §4.1, §4.2 |
-| TODO | — | ảnh LaPa c1: mặt quay nghiêng | điểm má khuất = `occluded`/`outside` + `visibility_reason` | §4.4 |
-| TODO | — | ảnh LaPa c2: bị che | TODO | §4.3 |
-| TODO | — | ảnh LaPa c3: há miệng / biểu cảm mạnh | TODO | §4.3 |
+## 3. Kết quả trước và sau
 
-## 3. Số liệu trước / sau
-
-### 3.1 Kết quả `check`
-
-| | Before | After |
+| Chỉ số | Before | After |
 |---|---:|---:|
-| Blocker | TODO | TODO |
-| Flag `error` | TODO | TODO |
-| Flag `review` | TODO | TODO |
-| Luật xuất hiện nhiều nhất | TODO | TODO |
+| `check`: blocker / error / review | 0 / 0 / 2 | 0 / 0 / 2 |
+| Hai luật phát review | `EVENT_DURATION`: 1; `VISIBILITY_MIN`: 1 | `EVENT_DURATION`: 1; `VISIBILITY_MIN`: 1 |
+| Lỗi state đã xác nhận | 8 / 1440 frame = 0,56 % | 0 / 1440 = 0 % |
+| Lỗi landmark đã xác nhận | 51 / 600 điểm = 8,5 % | 0 / 600 = 0 % |
+| Lỗi event đã xác nhận | 0 / 4 = 0 % | 0 / 4 = 0 % |
 
-### 3.2 Tỉ lệ lỗi đã xác nhận theo tầng
+Mẫu số theo tầng: 3 clip × 480 frame; 12 ảnh × 50 điểm; 4 event được trích xuất (3 `confirmed`, 1 `pending`). Hai flag review xuất hiện trong `issues.csv` ở cả hai lượt nhưng [review log](qc/review_log.csv) đã phân xử đều là `false_positive`: `EVENT_DURATION` của c1 468–479 là event chạm biên hợp lệ ở trạng thái `pending`; `VISIBILITY_MIN` của ảnh c3 `f00170` là cụm mắt bị tay che nhưng còn căn cứ ước lượng nên 8 điểm `occluded/hand` được giữ. Nhật ký có 4 mục: 2 `fixed`, 2 `false_positive`, 0 `confirmed` còn mở và 0 `unresolved`.
 
-*Mẫu số tính riêng từng tầng, không cộng dồn. Chỉ đếm lỗi có `status` là `confirmed` hoặc `fixed` trong review log.*
+## 4. Đồng thuận c1 và c1-r2, rồi phân xử
 
-| Tầng | Mẫu số (n) | Lỗi before | Tỉ lệ before | Lỗi after | Tỉ lệ after |
-|---|---:|---:|---:|---:|---:|
-| A_state_frames | TODO | TODO | TODO % | TODO | TODO % |
-| A_landmark_points | TODO | TODO | TODO % | TODO | TODO % |
-| B_events | TODO | TODO | TODO % | TODO | TODO % |
+| Chỉ số | Before | After |
+|---|---:|---:|
+| Frame c1 có ít nhất một nhãn state được so sánh khác r2 | 8 / 480 = 1,7 % | 0 / 480 = 0 % |
+| Event confirmed khớp; F1 | 2 / 2; 1,0 | 2 / 2; 1,0 |
+| Landmark trong dung sai ±5 px; NME | 106 / 150; 0,0193 | 106 / 150; 0,0193 |
+| Trạng thái visible của điểm | 150 / 150 khớp | 150 / 150 khớp |
 
-Cách tính mẫu số: TODO (ví dụ: số frame state của 3 clip; 12 ảnh × 50 điểm; số event đã gán).
+Hai event confirmed đều là nhắm mắt 18–33 và 278–293, khớp biên; event 468–479 `pending` bị loại khỏi F1. NME là sai lệch chuẩn hóa giữa hai người gán, không phải sai số pixel trung bình hay độ chính xác so với gold.
 
-### 3.3 Review
+| Bất đồng | Phân xử và căn cứ |
+|---|---|
+| c1 140–147: P1 before để `eyes_closed_event=unknown`, P2 để `false` | Chọn `false`, vì quan sát rõ một mắt mở; sửa task c1 và export after. `eye=unknown/asymmetric` vẫn giữ. |
+| Landmark c1-r2: 44 / 150 điểm ngoài dung sai, tập trung ở lông mày, sống mũi, môi dưới | Giữ bản c1 của P1 làm reference sau khi cùng xem ảnh; không lấy r2 làm gold. Lỗi hệ thống cùng kiểu ở landmark c2 được rework riêng (51 điểm trong mẫu 600). |
+| `review_reason=occlusion` trên r2 ở 19–34, 193–198, 279–294 | Bỏ cách giải thích bị che khi phân xử: frame 25 và 195 cho thấy mặt không bị che. Khi mắt nhắm kín, `gaze=road` theo quyết định nhóm là suy luận từ hướng mặt và frame lân cận, không phải quan sát trực tiếp đồng tử. |
 
-- Số flag đã review: TODO. Trong đó `fixed` TODO, `confirmed` TODO, `false_positive` TODO, `unresolved` TODO.
-- Ví dụ một false positive và lý do: TODO.
-- Flag còn `unresolved` và vì sao: TODO.
-
-## 4. Đồng thuận và phân xử (c1 và c1-r2)
-
-| Chỉ số (từ `qc/agreement.json`) | Giá trị |
-|---|---:|
-| Đồng thuận state theo frame | TODO |
-| Event khớp (tIoU ≥ 0,5, sai biên ≤ 3 frame) | TODO |
-| Sai lệch landmark trung bình (px) | TODO |
-| Đồng thuận trạng thái điểm | TODO |
-
-Các chỗ khác nhau chính:
-
-| Vị trí | Bản P1 | Bản P2 | Quyết định | Căn cứ |
-|---|---|---|---|---|
-| TODO | TODO | TODO | TODO | TODO |
-
-Cách phân xử: hai người cùng mở frame/ảnh trên CVAT, đối chiếu guideline v1.1 và chọn nhãn có căn cứ. Khi vẫn không
-thống nhất, nhãn được đặt `unknown` kèm `review_reason`. Kết quả phân xử được sửa vào task gốc c1 trước khi export
-lượt after.
+So sánh sau phân xử dùng **snapshot r2 độc lập trong `exports/overlap/`** và c1 đã sửa trong `exports/after/`. Tỉ lệ lệch state 0 % chỉ áp dụng cho các trường mà `compare` đánh giá; không có nghĩa mọi `review_reason` trong r2 đều đúng. Bản task r2 trên CVAT được chỉnh thêm sau khi chốt snapshot, không dùng để tính đồng thuận độc lập.
 
 ## 5. Quyết định QC
 
-| | Before | After |
-|---|---|---|
-| Quyết định (`qc_summary.json`) | TODO | TODO |
-| Tầng quyết định | TODO | TODO |
+**Before: Rework (batch).** Có 51/600 điểm landmark c2 lệch có hệ thống ở lông mày, sống mũi và viền môi; lỗi hệ thống buộc sửa cả lô dù tỉ lệ tầng landmark là 8,5 %. Tám frame state sai ở c1 140–147 cũng đã được sửa.
 
-Lý do: TODO. *Gợi ý: Release khi mọi tầng ≤ 5 % và review xong; Rework một phần khi một tầng > 5 % đến 10 %; Rework
-toàn lô khi > 10 % hoặc có lỗi hệ thống; Hold khi thiếu quyền/reference hoặc còn lỗi nghiêm trọng chưa phân xử.*
+**After: Release.** Ba tầng đều 0 lỗi đã xác nhận, không còn blocker/error, hai flag review đã được phân xử. Quyết định áp dụng cho mẫu đã kiểm và guideline v1.1; không suy ra hiệu năng sản phẩm thực tế.
 
-## 6. Hạn chế
+## 6. Hạn chế và bài học
 
-- **Không có người phân xử trung lập.** P1 là một bên của bất đồng c1, P2 vừa gán bản độc lập vừa
-  review. Có thể thiên về bản của người phân xử. Cách giảm: phân xử chung, ghi căn cứ cho từng quyết định.
-- **Mỗi người gán hai phần** (khoảng 2 giờ gán mỗi người). Clip gán sau có thể chịu ảnh hưởng của mệt mỏi.
-  TODO: có thấy khác biệt tỉ lệ lỗi giữa clip gán trước và sau không.
-- **Overlap chỉ trên c1.** Đồng thuận không đại diện cho c2, c3 và ảnh LaPa.
-- **Checker chỉ báo flag**, không đo accuracy so với gold. Lỗi không vi phạm luật (ví dụ điểm lệch nhưng vẫn hợp lệ)
-  không được phát hiện.
-- **Dữ liệu tổng hợp** không đại diện cho NIR hay khuôn mặt thật trong xe; chỉ 3 ảnh LaPa là ảnh thật.
-- TODO: hạn chế khác nhóm gặp (công cụ, CVAT, guideline chưa rõ).
+P1 là một bên của bất đồng, P2 vừa gán r2 vừa review, nên không có trọng tài độc lập. Overlap chỉ bao phủ c1 và ba ảnh tổng hợp; các kết quả đồng thuận không đại diện cho c2, c3 hoặc ảnh LaPa. Bộ dữ liệu chủ yếu là tổng hợp, không đại diện ảnh NIR trong xe; chỉ ba ảnh LaPa là ảnh thật. `check` phát hiện lỗi cấu trúc và ca cần duyệt, không phát hiện được điểm lệch nhưng vẫn hợp lệ. Số liệu tổng hợp hiện có không đủ để kết luận clip gán sau sai nhiều hơn do mệt mỏi.
 
-## 7. Bài học
-
-- TODO (1–3 ý ngắn).
+Bài học: đếm frame **inclusive** trước khi quyết định event; phân biệt `occluded` (còn căn cứ ước lượng) với `outside` (mất căn cứ); và luôn xem điểm trên ảnh vì pre-label có thể hợp lệ theo schema nhưng lệch viền. Giữ bản r2 trước phân xử để phép đo đồng thuận có ý nghĩa.

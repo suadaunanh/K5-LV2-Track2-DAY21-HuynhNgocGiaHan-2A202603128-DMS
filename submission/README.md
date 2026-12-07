@@ -4,11 +4,11 @@
 
 | Thành phần | Phiên bản |
 |---|---|
-| CVAT | CVAT Community 2.74.1 (máy P1), chạy local; máy P2: TODO |
+| CVAT | CVAT Community 2.74.1, chạy local (P1 và P2) |
 | Toolkit | dms_lab 1.1.0 |
 | Guideline | dms-lab-v1.1 (`config/taxonomy.v1.1.yaml`, `config/skeleton50.yaml`) |
-| Python | 3.11.18 (máy P1); máy P2: TODO |
-| Hệ điều hành | macOS (P1); TODO (P2) |
+| Python | 3.11.18 (máy P1); máy P2: 3.12.10 |
+| Hệ điều hành | macOS (P1); Windows 11 Home Single Language, build 26300 (P2) |
 | Định dạng export | CVAT for video 1.1 (state), CVAT for images 1.1 (landmark), annotations-only |
 
 `preflight --cvat on` trên máy P1: 29 mục, 0 FAIL, 1 WARN (CVAT 2.74.1, toolkit đã kiểm trên 2.75).
@@ -21,9 +21,10 @@
 | P2 | Annotator c2 · Annotator độc lập c1-r2 · Reviewer | Gán `g01-c2` (video + 4 ảnh); gán độc lập `g01-c1-r2` (video + 3 ảnh tổng hợp); review flag và ghi `review_log.csv`; rework landmark c2 (lỗi hệ thống); viết `report.md`. |
 | P1 + P2 | Adjudication | Phân xử các chỗ c1 và c1-r2 khác nhau theo guideline v1.1, có đối chiếu frame/ảnh (chi tiết trong `report.md`). |
 
-Bản c1 của P1 được export lượt before lúc 12:24 (7/12); bản c1-r2 của P2 làm trên CVAT riêng của P2, bản cuối
-export lúc 20:51. TODO (P2 xác nhận): P2 không xem bản c1 của P1 trước khi xong c1-r2. Các sửa của c1 sau lượt before
-là kết quả phân xử, ghi trong `qc/review_log.csv`.
+Bản c1 của P1 được export lượt before lúc 12:24 (7/12); bản c1-r2 của P2 được gán trên CVAT riêng
+và export lúc 20:51. Snapshot r2 trong `exports/overlap/` được tạo trước khi đối chiếu với c1 của P1;
+các sửa task r2 sau phân xử không dùng để tính đồng thuận độc lập. Các sửa c1 sau lượt before
+được ghi trong `qc/review_log.csv`.
 
 ## Lệnh chạy lại
 
