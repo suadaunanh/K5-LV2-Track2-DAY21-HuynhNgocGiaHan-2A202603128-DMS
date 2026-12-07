@@ -60,4 +60,4 @@ So sánh sau phân xử dùng **snapshot r2 độc lập trong `exports/overlap/
 
 P1 là một bên của bất đồng, P2 vừa gán r2 vừa review, nên không có trọng tài độc lập. Overlap chỉ bao phủ c1 và ba ảnh tổng hợp; các kết quả đồng thuận không đại diện cho c2, c3 hoặc ảnh LaPa. Bộ dữ liệu chủ yếu là tổng hợp, không đại diện ảnh NIR trong xe; chỉ ba ảnh LaPa là ảnh thật. `check` phát hiện lỗi cấu trúc và ca cần duyệt, không phát hiện được điểm lệch nhưng vẫn hợp lệ. Số liệu tổng hợp hiện có không đủ để kết luận clip gán sau sai nhiều hơn do mệt mỏi.
 
-Bài học: đếm frame **inclusive** trước khi quyết định event; phân biệt `occluded` (còn căn cứ ước lượng) với `outside` (mất căn cứ); và luôn xem điểm trên ảnh vì pre-label có thể hợp lệ theo schema nhưng lệch viền. Giữ bản r2 trước phân xử để phép đo đồng thuận có ý nghĩa.
+Bài học: đếm frame **inclusive** trước khi quyết định event; phân biệt `occluded` (còn căn cứ ước lượng) với `outside` (mất căn cứ); và luôn xem điểm trên ảnh vì nhãn đặt bằng khuôn skeleton có thể hợp lệ theo schema nhưng lệch viền. Giữ bản r2 trước phân xử để phép đo đồng thuận có ý nghĩa.

@@ -17,8 +17,8 @@
 
 | Thành viên | Vai | Đóng góp |
 |---|---|---|
-| P1 | Annotator c1, c3 · Data engineer / QC | Gán `g01-c1` và `g01-c3` (video + 4 ảnh landmark mỗi clip); sửa c1 sau phân xử (frame 140–147); gom 6 ZIP mỗi lượt, làm sạch `<owner>` trong ZIP; chạy `normalize`, `check`, `compare`, `qc`; điền `qc_form.csv`; gom bài nộp. |
-| P2 | Annotator c2 · Annotator độc lập c1-r2 · Reviewer | Gán `g01-c2` (video + 4 ảnh); gán độc lập `g01-c1-r2` (video + 3 ảnh tổng hợp); review flag và ghi `review_log.csv`; rework landmark c2 (lỗi hệ thống); viết `report.md`. |
+| P1_Hân | Annotator c1, c3 · Data engineer / QC | Gán `g01-c1` và `g01-c3` (video + 4 ảnh landmark mỗi clip); sửa c1 sau phân xử (frame 140–147); gom 6 ZIP mỗi lượt, làm sạch `<owner>` trong ZIP; chạy `normalize`, `check`, `compare`, `qc`; điền `qc_form.csv`; gom bài nộp. |
+| P2_Phong | Annotator c2 · Annotator độc lập c1-r2 · Reviewer | Gán `g01-c2` (video + 4 ảnh); gán độc lập `g01-c1-r2` (video + 3 ảnh tổng hợp); review flag và ghi `review_log.csv`; rework landmark c2 (lỗi hệ thống); viết `report.md`. |
 | P1 + P2 | Adjudication | Phân xử các chỗ c1 và c1-r2 khác nhau theo guideline v1.1, có đối chiếu frame/ảnh (chi tiết trong `report.md`). |
 
 Bản c1 của P1 được export lượt before lúc 12:24 (7/12); bản c1-r2 của P2 được gán trên CVAT riêng
